@@ -1,0 +1,54 @@
+{
+  "tooltip": {
+    "connected": "{count} controller(s) connected",
+    "none": "No controllers connected",
+    "pairing": "Pairing… {seconds}s left",
+    "noDongle": "Xbox wireless adapter not detected"
+  },
+  "panel": {
+    "title": "Xbox Controllers",
+    "donglePresent": "Wireless adapter ready",
+    "dongleMissing": "Plug in the Xbox wireless adapter",
+    "noControllers": "No controllers connected",
+    "controller": "Controller {index}",
+    "battery": {
+      "Full": "Full",
+      "Normal": "Normal",
+      "Low": "Low",
+      "Critical": "Critical",
+      "Unknown": "Unknown"
+    },
+    "batteryCharging": "Charging",
+    "pair": "Pair new controller",
+    "pairing": "Press the pair button on your controller",
+    "pairingCountdown": "{seconds}s remaining",
+    "cancelHint": "Pairing stops automatically after the countdown",
+    "pairDisabledHint": "Connect the adapter to enable pairing"
+  },
+  "toast": {
+    "connectedTitle": "Controller connected",
+    "connectedBody": "{count} now connected",
+    "disconnectedTitle": "Controller disconnected",
+    "disconnectedBody": "{count} still connected",
+    "pairingStarted": "Pairing mode enabled",
+    "pairingBody": "Hold the pair button on your controller",
+    "pairFailedTitle": "Could not start pairing",
+    "pairFailedBody": "Check that a polkit authentication agent is running"
+  },
+  "settings": {
+    "pollInterval": {
+      "label": "Poll interval",
+      "description": "How often to refresh controller status (milliseconds)"
+    },
+    "pollIntervalCurrent": "Current: {value} ms",
+    "showWhenNoDongle": {
+      "label": "Always show widget",
+      "description": "Keep the bar widget visible even when no adapter is plugged in"
+    },
+    "notifyOnChange": {
+      "label": "Notify on connect/disconnect",
+      "description": "Show a toast when a controller connects or disconnects"
+    },
+    "polkitNote": "Starting pairing requires a polkit authentication agent (e.g. hyprpolkitagent, lxqt-policykit). You will be asked for your password."
+  }
+}

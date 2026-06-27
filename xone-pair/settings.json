@@ -1,0 +1,5 @@
+{
+  "pollIntervalMs": 2000,
+  "showWhenNoDongle": false,
+  "notifyOnChange": true
+}

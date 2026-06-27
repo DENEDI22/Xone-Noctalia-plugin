@@ -1,0 +1,32 @@
+{
+  "id": "xone-pair",
+  "name": "Xbox Controller Pairing",
+  "version": "0.1.0",
+  "minNoctaliaVersion": "3.6.0",
+  "author": "danylo",
+  "license": "MIT",
+  "repository": "https://github.com/danylo/noctalia-xone-pair",
+  "description": "Pair Xbox controllers to the Microsoft wireless dongle (xone) and show connection status in the bar.",
+  "tags": [
+    "Bar",
+    "Panel",
+    "Hardware",
+    "Gaming"
+  ],
+  "entryPoints": {
+    "main": "Main.qml",
+    "barWidget": "BarWidget.qml",
+    "panel": "Panel.qml",
+    "settings": "Settings.qml"
+  },
+  "dependencies": {
+    "plugins": []
+  },
+  "metadata": {
+    "defaultSettings": {
+      "pollIntervalMs": 2000,
+      "showWhenNoDongle": false,
+      "notifyOnChange": true
+    }
+  }
+}

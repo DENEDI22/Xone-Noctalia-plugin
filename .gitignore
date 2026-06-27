@@ -1,0 +1,10 @@
+# Local overrides / runtime
+*.local
+xone-pair/settings.json.local
+
+# Editor / OS cruft
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
