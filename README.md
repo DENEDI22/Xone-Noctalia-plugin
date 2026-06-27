@@ -1,10 +1,12 @@
-# Xbox Controller Pairing (xone-pair)
+# Xbox Controller Pairing UI (xone-noctalia)
 
 A [Noctalia](https://noctalia.dev) shell plugin to pair Xbox One / Series controllers to
-Microsoft's proprietary **Xbox Wireless Adapter** (dongle) — something no Linux desktop
-currently offers a GUI for — plus a bar indicator showing connected controllers.
+Microsoft's proprietary Xbox Wireless Adapter (dongle). It also lets you see controllers connected by USB cable directly.
 
-It drives the [`xone`](https://github.com/medusalix/xone) kernel driver's sysfs interface.
+![Screenshot of the plugin with one Xbox Controller connected](https://i.imgur.com/CkIJeHe.png)
+
+
+**WARNING**: This plugin is heavily generated with help of AI. Even thouogh I read and approved every single line of code, I feel like you have to know if something is not made entirely with my own hands.
 
 ## Features
 
@@ -32,16 +34,21 @@ It drives the [`xone`](https://github.com/medusalix/xone) kernel driver's sysfs 
 Pairing mode auto-disables after 60 seconds (handled by the driver).
 
 ## Install
-
+1. Install [`xone`](https://github.com/medusalix/xone) since it will be used as the backend for noctalia widget.
+2. Clone this repo somewhere
 ```sh
-# From this repo:
-ln -s "$PWD/xone-pair" ~/.config/noctalia/plugins/xone-pair
+git clone https://github.com/DENEDI22/Xone-Noctalia-plugin.git
+cd Xone-Noctalia-plugin
 ```
-
-Then add it to `~/.config/noctalia/plugins.json` under `states`:
+3. Link the plugin to your noctalia `.config` folder
+```sh
+# Run from inside the cloned repo (the plugin files live at its root):
+ln -s "$PWD" ~/.config/noctalia/plugins/xone-noctalia
+```
+4. Then add it to `~/.config/noctalia/plugins.json` under `states`:
 
 ```json
-"xone-pair": { "enabled": true }
+"xone-noctalia": { "enabled": true }
 ```
 
 Restart Noctalia (or enable plugin hot-reload via Settings → About → click the logo 8×),

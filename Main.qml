@@ -4,7 +4,7 @@ import Quickshell.Io
 import qs.Commons
 import qs.Services.UI
 
-// Headless state holder for the xone-pair plugin.
+// Headless state holder for the xone-noctalia plugin.
 // Exposed to BarWidget/Panel/Settings via pluginApi.mainInstance.
 //
 // Status (dongle presence, connected count, pairing flag) is read from
@@ -53,7 +53,11 @@ Item {
     "for g in /sys/bus/xone-gip/devices/gip*.*; do " +
     "  [ -d \"$g\" ] || continue; " +
     "  n=$(basename \"$g\"); ps=/sys/class/power_supply/$n; " +
-    "  echo \"CTRL:$n|$(cat \"$ps/model_name\" 2>/dev/null)|$(cat \"$ps/capacity_level\" 2>/dev/null)|$(cat \"$ps/status\" 2>/dev/null)\"; " +
+    // The gip client's grandparent is the USB interface; its driver
+    // (xone-dongle vs xone-wired) tells us the transport.
+    "  iface=$(dirname \"$(dirname \"$(readlink -f \"$g\")\")\"); " +
+    "  drv=$(basename \"$(readlink -f \"$iface/driver\" 2>/dev/null)\" 2>/dev/null); " +
+    "  echo \"CTRL:$n|$(cat \"$ps/model_name\" 2>/dev/null)|$(cat \"$ps/capacity_level\" 2>/dev/null)|$(cat \"$ps/status\" 2>/dev/null)|$drv\"; " +
     "done"
 
   // Resume from autosuspend (PR #45) then enable pairing, as root via pkexec.
@@ -84,13 +88,15 @@ Item {
       } else if (line.indexOf("PAIRING:") === 0) {
         pairingFlag = line.substring(8).trim() === "1";
       } else if (line.indexOf("CTRL:") === 0) {
-        // Format of controller info: id|model_name|capacity_level|status
+        // Format of controller info: id|model_name|capacity_level|status|driver
         var parts = line.substring(5).split("|");
+        var drv = (parts[4] || "").trim();
         controllers.push({
                            "id": (parts[0] || "").trim(),
                            "name": (parts[1] || "").trim(),
                            "battery": (parts[2] || "").trim() || "Unknown",
-                           "status": (parts[3] || "").trim()
+                           "status": (parts[3] || "").trim(),
+                           "transport": drv === "xone-wired" ? "wired" : (drv === "xone-dongle" ? "dongle" : "")
                          });
       }
     }

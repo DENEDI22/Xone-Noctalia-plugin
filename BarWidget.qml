@@ -28,7 +28,7 @@ Item {
   readonly property int pairingSecondsLeft: main?.pairingSecondsLeft ?? 0
   readonly property bool showWhenNoDongle: main?.showWhenNoDongle ?? false
 
-  readonly property bool shouldShow: donglePresent || showWhenNoDongle
+  readonly property bool shouldShow: donglePresent || showWhenNoDongle || controllerCount > 0
 
   // Collapse fully when hidden so the bar reclaims the space.
   visible: shouldShow

@@ -20,6 +20,7 @@
       "Unknown": "Unknown"
     },
     "batteryCharging": "Charging",
+    "usb": "USB",
     "pair": "Pair new controller",
     "pairing": "Press the pair button on your controller",
     "pairingCountdown": "{seconds}s remaining",

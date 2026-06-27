@@ -138,6 +138,7 @@ Item {
               id: ctrlRow
               required property var modelData
               required property int index
+              readonly property bool wired: modelData.transport === "wired"
 
               Layout.fillWidth: true
               implicitHeight: rowLayout.implicitHeight + Style.marginM * 2
@@ -161,12 +162,12 @@ Item {
                   elide: Text.ElideRight
                 }
                 NIcon {
-                  icon: root.batteryIcon(ctrlRow.modelData.battery, ctrlRow.modelData.status)
-                  color: root.batteryColor(ctrlRow.modelData.battery)
+                  icon: ctrlRow.wired ? "usb" : root.batteryIcon(ctrlRow.modelData.battery, ctrlRow.modelData.status)
+                  color: ctrlRow.wired ? Color.mPrimary : root.batteryColor(ctrlRow.modelData.battery)
                   pointSize: Style.fontSizeL
                 }
                 NText {
-                  text: root.batteryLabel(ctrlRow.modelData.battery, ctrlRow.modelData.status)
+                  text: ctrlRow.wired ? root.tr("panel.usb") : root.batteryLabel(ctrlRow.modelData.battery, ctrlRow.modelData.status)
                   pointSize: Style.fontSizeS
                   color: Color.mOnSurfaceVariant
                 }
