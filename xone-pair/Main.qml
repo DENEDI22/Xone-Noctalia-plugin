@@ -84,7 +84,7 @@ Item {
       } else if (line.indexOf("PAIRING:") === 0) {
         pairingFlag = line.substring(8).trim() === "1";
       } else if (line.indexOf("CTRL:") === 0) {
-        // Format: id|model_name|capacity_level|status
+        // Format of controller info: id|model_name|capacity_level|status
         var parts = line.substring(5).split("|");
         controllers.push({
                            "id": (parts[0] || "").trim(),

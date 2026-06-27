@@ -35,6 +35,8 @@ Item {
     switch (level) {
     case "Full":
       return "battery-4";
+    case "High":
+      return "battery-4";
     case "Normal":
       return "battery-3";
     case "Low":
@@ -53,7 +55,9 @@ Item {
   function batteryLabel(level, status) {
     if (status === "Charging")
       return root.tr("panel.batteryCharging");
-    return root.tr("panel.battery." + (level || "Unknown"));
+    var lvl = level || "Unknown";
+    var t = root.tr("panel.battery." + lvl);
+    return (t.indexOf("!!") === 0) ? lvl : t;
   }
 
   Item {

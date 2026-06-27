@@ -4,8 +4,6 @@ import qs.Commons
 import qs.Services.UI
 import qs.Widgets
 
-// Bar indicator: gamepad icon in a capsule, with a connected-count badge.
-// Modeled on the Catwalk plugin's BarWidget.
 Item {
   id: root
 
@@ -63,7 +61,7 @@ Item {
 
   function openPanel() {
     if (pluginApi)
-      pluginApi.openPanel(root.screen);
+      pluginApi.openPanel(root.screen, root);
   }
 
   Rectangle {

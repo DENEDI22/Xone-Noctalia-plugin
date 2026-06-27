@@ -13,6 +13,7 @@
     "controller": "Controller {index}",
     "battery": {
       "Full": "Full",
+      "High": "High",
       "Normal": "Normal",
       "Low": "Low",
       "Critical": "Critical",
