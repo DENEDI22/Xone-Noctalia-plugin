@@ -1,4 +1,5 @@
-# Xbox Controller Pairing UI (xone-noctalia)
+# Xbox Controller Pairing UI (xone-noctalia) 
+!!!LEGACY Noctalia shell does NOT work on top of Quickshell anymore. Noctalia 5.x is a complete rewrite on C++. Therefore this plugin will no longer be maintained. 
 
 A [Noctalia](https://noctalia.dev) shell plugin to pair Xbox One / Series controllers to
 Microsoft's proprietary Xbox Wireless Adapter (dongle). It also lets you see controllers connected by USB cable directly.
